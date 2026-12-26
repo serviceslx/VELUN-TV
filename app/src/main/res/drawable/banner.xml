@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#120B22" android:pathData="M0,0H320V180H0Z" />
+    <!-- VELUN -->
+    <path android:strokeColor="#D8B4FE" android:strokeWidth="9" android:pathData="M36,60L54,102L72,60" />
+    <path android:strokeColor="#CE93FD" android:strokeWidth="9" android:pathData="M120,62H91V100H120M91,81H114" />
+    <path android:strokeColor="#C873F0" android:strokeWidth="9" android:pathData="M139,58V100H168" />
+    <path android:strokeColor="#C44EE4" android:strokeWidth="9" android:pathData="M187,58V86Q187,100 204,100Q221,100 221,86V58" />
+    <path android:strokeColor="#C026D3" android:strokeWidth="9" android:pathData="M243,104V62L280,100V58" />
+    <!-- TV -->
+    <path android:strokeColor="#9C90B8" android:strokeWidth="5" android:pathData="M133,126H153M143,126V150" />
+    <path android:strokeColor="#9C90B8" android:strokeWidth="5" android:pathData="M164,124L175,148L186,124" />
+</vector>
