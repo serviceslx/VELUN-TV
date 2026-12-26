@@ -147,7 +147,8 @@ final class Source {
                 id = s.optString("stream_id");
                 url = base + "/live" + cred + id + ".ts";
             }
-            out.add(new Channel(s.optString("name"), group, url, type, id));
+            String logo = s.optString(type.equals(Channel.SERIES) ? "cover" : "stream_icon");
+            out.add(new Channel(s.optString("name"), group, url, type, id, logo));
         }
         return out;
     }
@@ -168,7 +169,7 @@ final class Source {
                 JSONObject e = eps.getJSONObject(i);
                 String id = e.optString("id");
                 out.add(new Channel(e.optString("title", "Episódio " + (i + 1)), "Temporada " + season,
-                        base + id + "." + e.optString("container_extension", "mp4"), Channel.EPISODE, id));
+                        base + id + "." + e.optString("container_extension", "mp4"), Channel.EPISODE, id, series.logo));
             }
         }
         return out;

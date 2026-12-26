@@ -7,6 +7,8 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -27,18 +29,24 @@ public class LoginActivity extends Activity {
             return;
         }
 
-        LinearLayout root = new LinearLayout(this);
-        root.setBackground(Ui.background());
+        // Um único cartão no centro: marca à esquerda, formulário à direita.
+        LinearLayout card = new LinearLayout(this);
+        card.setBackground(Ui.panel(this, 0xE6120D22, 28));
+        card.setClipToOutline(true);
 
         LinearLayout left = Ui.column(this);
         left.setGravity(Gravity.CENTER);
-        left.addView(Ui.brand(this, 42));
-        TextView slogan = Ui.text(this, "Sua lista, do seu jeito.", 15, Ui.MUTED);
-        left.addView(slogan, Ui.lp(this, -2, -2, 8));
-        root.addView(left, new LinearLayout.LayoutParams(0, -1, 1));
+        left.setBackground(Ui.gradient(this, 0, 0xFF2A1257, 0xFF4A0F55));
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.ic_velun);
+        left.addView(logo, new LinearLayout.LayoutParams(Ui.dp(this, 84), Ui.dp(this, 84)));
+        left.addView(Ui.brand(this, 30), Ui.lp(this, -2, -2, 10));
+        left.addView(Ui.text(this, "Sua lista, do seu jeito.", 13, Ui.LILAC), Ui.lp(this, -2, -2, 0));
+        card.addView(left, new LinearLayout.LayoutParams(0, -1, 4));
 
         LinearLayout form = Ui.column(this);
-        form.setPadding(Ui.dp(this, 24), Ui.dp(this, 16), Ui.dp(this, 24), Ui.dp(this, 16));
+        form.setPadding(Ui.dp(this, 24), Ui.dp(this, 18), Ui.dp(this, 24), Ui.dp(this, 14));
+        form.addView(Ui.title(this, "Entrar", 22), Ui.lp(this, -2, -2, 4));
 
         LinearLayout tabs = new LinearLayout(this);
         tabXtream = Ui.button(this, "Xtream");
@@ -50,29 +58,34 @@ public class LoginActivity extends Activity {
         server = Ui.field(this, "Endereço do servidor", false);
         user = Ui.field(this, "Usuário", false);
         pass = Ui.field(this, "Senha", true);
-        form.addView(server, Ui.lp(this, -1, -2, 6));
-        form.addView(user, Ui.lp(this, -1, -2, 6));
-        form.addView(pass, Ui.lp(this, -1, -2, 6));
+        form.addView(server, Ui.lp(this, -1, -2, 4));
+        form.addView(user, Ui.lp(this, -1, -2, 4));
+        form.addView(pass, Ui.lp(this, -1, -2, 4));
 
-        enter = Ui.button(this, "Entrar");
-        enter.setBackground(Ui.gradient(this, 26));
-        form.addView(enter, Ui.lp(this, -1, -2, 6));
+        enter = Ui.button(this, "Conectar");
+        enter.setBackground(Ui.focusable(this, 0xFF6D28D9, 14));
+        form.addView(enter, Ui.lp(this, -1, -2, 4));
 
         if (!store.accounts().isEmpty()) {
             TextView saved = Ui.button(this, "Contas salvas");
-            form.addView(saved, Ui.lp(this, -1, -2, 6));
+            form.addView(saved, Ui.lp(this, -1, -2, 4));
             saved.setOnClickListener(v -> pickAccount());
         }
-        status = Ui.text(this, "", 14, Ui.LILAC);
+        status = Ui.text(this, "", 13, Ui.LILAC);
         status.setGravity(Gravity.CENTER);
-        form.addView(status, Ui.lp(this, -1, -2, 4));
+        form.addView(status, Ui.lp(this, -1, -2, 2));
+        card.addView(form, new LinearLayout.LayoutParams(0, -2, 6));
 
+        int screen = getResources().getDisplayMetrics().widthPixels;
+        int width = Math.min(Ui.dp(this, 700), screen - Ui.dp(this, 40));
+        FrameLayout center = new FrameLayout(this);
+        center.setPadding(0, Ui.dp(this, 16), 0, Ui.dp(this, 16));
+        center.addView(card, new FrameLayout.LayoutParams(width, -2, Gravity.CENTER));
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        form.setGravity(Gravity.CENTER_VERTICAL);
-        scroll.addView(form);
-        root.addView(scroll, new LinearLayout.LayoutParams(0, -1, 1));
-        setContentView(root);
+        scroll.setBackground(Ui.background(this));
+        scroll.addView(center);
+        setContentView(scroll);
 
         tabXtream.setOnClickListener(v -> setMode(false));
         tabM3u.setOnClickListener(v -> setMode(true));
@@ -81,7 +94,7 @@ public class LoginActivity extends Activity {
     }
 
     private LinearLayout.LayoutParams weighted() {
-        LinearLayout.LayoutParams p = Ui.lp(this, 0, -2, 6);
+        LinearLayout.LayoutParams p = Ui.lp(this, 0, -2, 4);
         p.weight = 1;
         return p;
     }

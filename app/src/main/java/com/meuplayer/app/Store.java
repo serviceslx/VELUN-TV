@@ -87,14 +87,14 @@ final class Store {
     private static JSONObject json(Channel c) {
         JSONObject o = new JSONObject();
         try {
-            o.put("n", c.name).put("g", c.group).put("u", c.url).put("t", c.type).put("i", c.id);
+            o.put("n", c.name).put("g", c.group).put("u", c.url).put("t", c.type).put("i", c.id).put("l", c.logo);
         } catch (JSONException ignored) { }
         return o;
     }
 
     private static Channel channel(JSONObject o) {
         return new Channel(o.optString("n"), o.optString("g"), o.optString("u"),
-                o.optString("t"), o.optString("i"));
+                o.optString("t"), o.optString("i"), o.optString("l"));
     }
 
     private String scoped(String key) {
